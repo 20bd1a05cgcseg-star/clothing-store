@@ -2,6 +2,8 @@
 
 A demo online clothing store, built to learn how a real product team works. It ships only within the US, from one warehouse in Chicago. All products, customers and orders are made up, and payments use Stripe test mode.
 
+Live website: https://clothing-store-psi-ten.vercel.app. It says "API not connected" until the API is hosted.
+
 | Part | Built with |
 | --- | --- |
 | `frontend/` | Next.js, TypeScript, Tailwind |
