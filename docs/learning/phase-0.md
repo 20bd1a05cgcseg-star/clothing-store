@@ -54,6 +54,27 @@ Phase 0 builds no store features. It builds the safe workspace that every later 
 - **In the store:** every feature from Phase 1 on is built under these rules.
 - **Remember:** trust the checks around the agent, not only the agent.
 
+### Database project (Supabase)
+
+- **What it is:** an empty online Postgres database, with a login service beside it.
+- **Why:** the store needs one place that holds the true stock and orders.
+- **In the store:** the product tables arrive in Phase 1, and customer logins in Phase 2.
+- **Remember:** its password and secret keys never go in this repository.
+
+### Live website (Vercel)
+
+- **What it is:** a service that builds the `frontend/` folder and puts it on the internet.
+- **Why:** merging into `main` updates the live site by itself, and pull requests get a preview link.
+- **In the store:** you can click through a new page before customers see it.
+- **Remember:** it says "API not connected" for now, because the Python API only runs on a laptop so far.
+
+### Package updates (Dependabot)
+
+- **What it is:** a GitHub helper that opens pull requests when a package has a new version.
+- **Why:** old packages can have known security problems.
+- **In the store:** its updates go through the same checks as our own changes. The first TypeScript 7 update failed them, so it was not merged.
+- **Remember:** a newer version is not always ready for us. Let the checks decide.
+
 ## Commands used
 
 | Command | What it does |
