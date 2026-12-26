@@ -1,0 +1,22 @@
+# Secrets: real keys never go to GitHub. Only the blank .env.example files do.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+
+# Tools
+.vercel/
+.claude/settings.local.json
+.DS_Store
