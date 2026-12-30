@@ -8,10 +8,13 @@ Demo online clothing store: US only, one Chicago warehouse. The owner is learnin
 ## Layout
 
 - `backend/`: FastAPI, Python 3.13, uv. The only code that writes to the database.
+- `backend/migrations/`: database changes. Never edit a migration that is already on `main`; add a new one, and turn on row-level security for every new table.
 - `frontend/`: Next.js, TypeScript, Tailwind. Read `frontend/AGENTS.md` before writing Next.js code.
 - `docs/learning/`: one learning note per phase.
 
 ## Checks to run before every commit
+
+The backend tests need the local database: `docker compose up -d`.
 
     cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy app tests && uv run pytest
     cd frontend && npm run lint && npm run typecheck && npm run build
@@ -34,6 +37,7 @@ Demo online clothing store: US only, one Chicago warehouse. The owner is learnin
 ## Code
 
 - A change to a business rule needs a test that names its BR- number.
+- Stock changes only through `record_movement` in `backend/app/inventory.py`.
 - Money is stored as whole cents, never as decimals.
 - Name any new dependency, and why it is needed, in the pull request.
 - Each phase ends with `docs/learning/phase-N.md`: what we did, why, its purpose, key points and commands.
