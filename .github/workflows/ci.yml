@@ -17,6 +17,21 @@ jobs:
     name: backend
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A throwaway database for the tests. It disappears when the job ends.
+    services:
+      database:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: clothing_store
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d clothing_store"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: backend
@@ -30,6 +45,9 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy app tests
       - run: uv run pytest
+      # The migrations must build exactly the tables that app/models.py describes.
+      - run: uv run alembic upgrade head
+      - run: uv run alembic check
 
   frontend:
     name: frontend

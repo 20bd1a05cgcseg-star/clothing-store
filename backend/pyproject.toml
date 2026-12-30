@@ -4,8 +4,11 @@ version = "0.1.0"
 description = "Backend API for the demo online clothing store"
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.168.5",
+    "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
     "uvicorn[standard]>=0.58.0",
 ]
 
@@ -33,6 +36,10 @@ select = ["E", "F", "I", "B", "UP", "S"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]
+# A table of data reads better with one long line per product.
+"app/seed_data.py" = ["E501"]
+# Alembic writes long lines in migrations.
+"migrations/versions/*" = ["E501"]
 
 [tool.mypy]
 strict = true

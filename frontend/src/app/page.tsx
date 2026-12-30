@@ -1,39 +1,48 @@
-import { connection } from "next/server";
-import { Suspense } from "react";
+import Form from "next/form";
+import Link from "next/link";
+import { GarmentImage } from "@/components/GarmentImage";
+import { AUDIENCE_NAMES } from "@/lib/display";
 
-type Health = { status: string; environment: string };
-
-async function getApiHealth(): Promise<Health | null> {
-  const apiUrl = process.env.API_URL ?? "http://localhost:8000";
-  try {
-    const response = await fetch(`${apiUrl}/health`, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(5000),
-    });
-    return response.ok ? await response.json() : null;
-  } catch {
-    return null;
-  }
-}
-
-async function ApiStatus() {
-  // Wait for a real visit, so the answer is not saved at build time.
-  await connection();
-  const health = await getApiHealth();
-
-  return health ? `API connected (${health.environment})` : "API not connected";
-}
+const PICTURES = {
+  men: "/garments/shirts/blue",
+  women: "/garments/dresses/red",
+  young_adults: "/garments/hoodies/gray",
+  kids: "/garments/jackets/yellow",
+};
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-4 p-8">
-      <h1 className="text-4xl font-semibold">Clothing Store</h1>
-      <p>A demo store that ships from Chicago to anywhere in the US.</p>
-      <p role="status">
-        <Suspense fallback="Checking the API…">
-          <ApiStatus />
-        </Suspense>
-      </p>
-    </main>
+    <>
+      <section className="py-6 sm:py-12">
+        <h1 className="max-w-xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+          Everyday clothes, shipped from Chicago
+        </h1>
+        <p className="mt-4 text-lg text-quiet">Delivery to all 50 states and Washington, DC.</p>
+        <Form action="/products" className="mt-8 flex max-w-xl gap-2">
+          <input
+            name="q"
+            type="search"
+            maxLength={100}
+            aria-label="Search clothes"
+            placeholder="Try “blue hoodie”"
+            className="min-w-0 flex-1 rounded-md border border-quiet px-4 py-3"
+          />
+          <button className="cursor-pointer rounded-md bg-ink px-6 py-3 font-medium text-white hover:bg-lake">
+            Search
+          </button>
+        </Form>
+      </section>
+
+      <section aria-label="Shop by age group" className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {Object.entries(PICTURES).map(([audience, picture]) => (
+          <Link key={audience} href={`/products?audience=${audience}`} className="group rounded-lg">
+            <GarmentImage url={picture} />
+            <h2 className="mt-3 font-medium group-hover:underline">
+              {AUDIENCE_NAMES[audience as keyof typeof PICTURES]}
+            </h2>
+          </Link>
+        ))}
+      </section>
+    </>
   );
 }
