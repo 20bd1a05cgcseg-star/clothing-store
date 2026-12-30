@@ -1,0 +1,23 @@
+# The store's database for laptop use. Start it with: docker compose up -d
+# The live store uses Supabase instead, which is also a Postgres database.
+services:
+  database:
+    image: postgres:17
+    environment:
+      # Local, throwaway values. They open nothing outside your laptop.
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: clothing_store
+    ports:
+      # Only this laptop can connect. 5433 avoids a clash with another Postgres on 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - database-files:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d clothing_store"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  database-files:
